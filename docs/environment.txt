@@ -1,0 +1,45 @@
+== OS ==
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+7.0.0-56-generic
+== CPU ==
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 9700X 8-Core Processor
+CPU(s) scaling MHz:                      66%
+== RAM ==
+               total        used        free      shared  buff/cache   available
+Mem:            30Gi       4.9Gi        10Gi        16Mi        13Gi        25Gi
+Swap:          8.0Gi        72Ki       8.0Gi
+== DISK ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4  1.1T   62G  982G   6% /
+/dev/nvme0n1p4  1.1T   62G  982G   6% /
+== GPU ==
+Fri Dec 25 09:02:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070 Ti     Off |   00000000:01:00.0 Off |                  N/A |
+|  0%   38C    P8              2W /  300W |      16MiB /  16303MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2815      G   /usr/lib/xorg/Xorg                        4MiB |
++-----------------------------------------------------------------------------------------+
+== GLIBC ==
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.14) 2.39
+== DOCKER ==
+Docker version 29.10.2, build 57d3ebd
+Docker Compose version v5.8.1
+== ROS ==
+jazzy
+== SESSION ==
+x11
