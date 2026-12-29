@@ -1,0 +1,9 @@
+== CONTAINER ==
+CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS     NAMES
+cb38f2d05ba8   robofleet-nav:dev   "/ros_entrypoint.sh …"   6 minutes ago   Up 6 minutes             robofleet-nav
+== DUPLICATE NODES ==
+== MISSION ==
+[INFO] [1798392505.799941357] [mission_runner]: status=4 error_code=0 error_msg=""
+[INFO] [1798392505.800124496] [mission_runner]: Pickup success: True
+[INFO] [1798392526.051291960] [mission_runner]: status=4 error_code=0 error_msg=""
+[INFO] [1798392526.051492099] [mission_runner]: Drop-off success: True
