@@ -5,9 +5,14 @@ from rclpy.parameter import Parameter
 from action_msgs.msg import GoalStatus
 from nav2_msgs.action import NavigateToPose
 
-PICKUP = (-1.0, -1.0)     # change these points if you like
-DROPOFF = (-6.0, -1.0)
+import json
+import sys
+import time
+from pathlib import Path
 
+#PICKUP = (-1.0, -1.0)     # change these points if you like
+#DROPOFF = (-6.0, -1.0)
+TIMEOUT = 90.0
 
 class MissionRunner(Node):
     def __init__(self):
@@ -35,7 +40,12 @@ class MissionRunner(Node):
             return False
 
         result_future = handle.get_result_async()
-        rclpy.spin_until_future_complete(self, result_future)
+        rclpy.spin_until_future_complete(self, result_future, timeout_sec=TIMEOUT)
+        if not result_future.done():
+            self.get_logger().error('Timed out, cancelling goal')
+            cancel = handle.cancel_goal_async()
+            rclpy.spin_until_future_complete(self, cancel, timeout_sec=10.0)
+            return False
         response = result_future.result()
         self.get_logger().info(
             f'status={response.status} '
@@ -45,18 +55,35 @@ class MissionRunner(Node):
 
 
 def main():
+    scenario = sys.argv[1] if len(sys.argv) > 1 else 'clear'
+    
+    pickup_input=input("Give pickup point (x,y)")
+    PICKUP=tuple(map(float, pickup_input.split()))
+    dropoff_input=input("Give dropoff point (x,y)")
+    DROPOFF=tuple(map(float, dropoff_input.split()))
+
     rclpy.init()
     node = MissionRunner()
 
+    # wait for the simulator's clock to arrive
+    while node.get_clock().now().nanoseconds == 0:
+        rclpy.spin_once(node)
+
+    start = node.get_clock().now()
     picked_up = node.go_to(*PICKUP)
-    node.get_logger().info(f'Pickup success: {picked_up}')
+    delivered = picked_up and node.go_to(*DROPOFF)
+    seconds = (node.get_clock().now() - start).nanoseconds / 1e9
 
-    if picked_up:
-        delivered = node.go_to(*DROPOFF)
-        node.get_logger().info(f'Drop-off success: {delivered}')
-    else:
-        node.get_logger().error('Pickup failed, skipping drop-off')
+    result = {'scenario': scenario, 'time' : time.ctime() , 'picked_up': picked_up,
+              'delivered': delivered, 'sim_seconds': round(seconds, 1),
+              'pickup' : PICKUP, 'dropoff' : DROPOFF }
 
+    #Save the Mission results as a timestamped JSON File
+    folder = Path.home() / 'robofleet' / 'data' / 'results'
+    (folder / f'{scenario}_{int(time.time())}.json').write_text(json.dumps(result))
+
+    #Display Mission results and shut down the node
+    node.get_logger().info(f'Result: {result}')                                              
     node.destroy_node()
     rclpy.shutdown()
 
